@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Фабрика Формул — Физика ЕГЭ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Quicksand:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+    * { box-sizing: border-box; }
+    body { 
+        font-family: 'Quicksand', sans-serif; 
+        background-color: #fafafa;
+        color: #2c2c2c; 
+        margin: 0;
+        padding: 20px;
+        min-height: 100vh;
+        position: relative;
+        overflow-x: hidden;
+    }
+    
+    body::before {
+        content: '';
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='400' height='400' viewBox='0 0 400 400'><g fill='none' stroke='%23d8d8d8' stroke-width='1.2' opacity='0.6'><circle cx='60' cy='60' r='18'/><circle cx='60' cy='60' r='3'/><ellipse cx='60' cy='60' rx='30' ry='10' transform='rotate(30 60 60)'/><ellipse cx='60' cy='60' rx='30' ry='10' transform='rotate(-30 60 60)'/><text x='150' y='70' font-family='Caveat' font-size='22' fill='%23c8c8c8' stroke='none'>F=ma</text><text x='280' y='90' font-family='Caveat' font-size='20' fill='%23c8c8c8' stroke='none'>E=mc²</text><path d='M 200 150 Q 220 130 240 150 T 280 150 T 320 150'/><path d='M 200 160 Q 220 180 240 160 T 280 160 T 320 160'/><text x='50' y='220' font-family='Caveat' font-size='22' fill='%23c8c8c8' stroke='none'>λ=h/p</text><circle cx='320' cy='230' r='4'/><circle cx='320' cy='230' r='12'/><circle cx='320' cy='230' r='20'/><text x='180' y='280' font-family='Caveat' font-size='22' fill='%23c8c8c8' stroke='none'>pV=nRT</text><path d='M 60 320 L 100 320 M 80 300 L 80 340'/><text x='70' y='370' font-family='Caveat' font-size='20' fill='%23c8c8c8' stroke='none'>I=U/R</text><path d='M 220 340 L 260 340 L 250 330 M 260 340 L 250 350'/><text x='300' y='360' font-family='Caveat' font-size='20' fill='%23c8c8c8' stroke='none'>ΔS≥0</text></g></svg>");
+        background-repeat: repeat;
+        pointer-events: none;
+        z-index: 0;
+    }
+    
+    .container {
+        position: relative;
+        z-index: 1;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+    
+    h1 { 
+        font-family: 'Caveat', cursive; 
+        font-size: 4em;
+        font-weight: 700;
+        text-align: center;
+        color: #2c2c2c;
+        margin: 10px 0 5px;
+        letter-spacing: 1px;
+    }
+    
+    .subtitle {
+        text-align: center;
+        color: #888;
+        font-size: 0.95em;
+        margin-bottom: 30px;
+        font-style: italic;
+    }
+    
+    .modal-overlay {
+        position: fixed;
+        top: 0; left: 0; right: 0; bottom: 0;
+        background: rgba(0, 0, 0, 0.6);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 1000;
+        backdrop-filter: blur(5px);
+    }
+    
+    .modal {
+        background: #fff;
+        border-radius: 16px;
+        padding: 40px;
+        max-width: 550px;
+        width: 90%;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        text-align: left;
+    }
+    
+    .modal h2 {
+        font-family: 'Caveat', cursive;
+        font-size: 2.5em;
+        margin: 0 0 20px;
+        color: #2c2c2c;
+        text-align: center;
+    }
+    
+    .modal-content {
+        font-size: 1em;
+        line-height: 1.7;
+        color: #444;
+    }
+    
+    .modal-content h3 {
+        font-size: 1.1em;
+        margin: 20px 0 10px;
+        color: #2c2c2c;
+        font-weight: 600;
+    }
+    
+    .modal-content ul {
+        margin: 10px 0;
+        padding-left: 20px;
+    }
+    
+    .modal-content li {
+        margin: 8px 0;
+    }
+    
+    .modal-content code {
+        background: #f5f5f5;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.95em;
+        color: #2c2c2c;
+    }
+    
+    .modal-btn {
+        display: block;
+        width: 100%;
+        padding: 15px;
+        margin-top: 30px;
+        background: #2c2c2c;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 1.1em;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s;
+        font-family: 'Quicksand', sans-serif;
+    }
+    
+    .modal-btn:hover {
+        background: #444;
+        transform: translateY(-2px);
+    }
+    
+    .screen { display: none; }
+    .screen.active { display: block; }
+    
+    .mode-selector {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+    
+    .mode-btn {
+        padding: 15px 30px;
+        background: #fff;
+        border: 2px solid #e0e0e0;
+        border-radius: 12px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: 'Caveat', cursive;
+        font-size: 1.8em;
+        color: #2c2c2c;
+    }
+    
+    .mode-btn:hover {
+        border-color: #2c2c2c;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .mode-btn.active {
+        background: #2c2c2c;
+        color: #fff;
+        border-color: #2c2c2c;
+    }
+    
+    .classes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 15px;
+        margin-bottom: 30px;
+    }
+    
+    .class-card {
+        background: #fff;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 12px;
+        padding: 25px 15px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: 'Caveat', cursive;
+        font-size: 2em;
+        color: #2c2c2c;
+    }
+    
+    .class-card:hover {
+        border-color: #2c2c2c;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    }
+    
+    .class-card .label {
+        display: block;
+        font-family: 'Quicksand', sans-serif;
+        font-size: 0.4em;
+        color: #888;
+        margin-top: 5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .topics-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+    
+    .topic-btn {
+        background: #fff;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 10px;
+        padding: 15px;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-size: 0.95em;
+        color: #2c2c2c;
+    }
+    
+    .topic-btn:hover {
+        border-color: #2c2c2c;
+        background: #fafafa;
+    }
+    
+    .topic-btn .count {
+        display: block;
+        font-size: 0.8em;
+        color: #aaa;
+        margin-top: 4px;
+    }
+    
+    .back-btn {
+        background: none;
+        border: none;
+        color: #666;
+        cursor: pointer;
+        font-size: 0.95em;
+        padding: 8px 0;
+        margin-bottom: 15px;
+        font-family: 'Quicksand', sans-serif;
+    }
+    
+    .back-btn:hover { color: #2c2c2c; }
+    
+    .stats { 
+        display: flex; 
+        gap: 15px; 
+        margin-bottom: 20px; 
+        font-size: 0.95em; 
+        flex-wrap: wrap; 
+        justify-content: center;
+    }
+    .stat-box { 
+        background: #fff; 
+        padding: 8px 18px; 
+        border-radius: 8px; 
+        border: 1px solid #e0e0e0;
+        color: #555;
+    }
+    .stat-box span { font-weight: 600; color: #2c2c2c; }
+    
+    .game-area { 
+        background: #fff; 
+        padding: 30px; 
+        border-radius: 14px; 
+        text-align: center; 
+        border: 1px solid #e0e0e0;
+        margin-bottom: 20px;
+    }
+    .question { 
+        font-size: 1.3em; 
+        margin-bottom: 20px; 
+        color: #2c2c2c; 
+        min-height: 50px;
+        font-weight: 500;
+    }
+    .category { 
+        font-size: 0.85em; 
+        color: #999; 
+        margin-bottom: 10px; 
+        text-transform: uppercase; 
+        letter-spacing: 2px;
+    }
+    .hint { 
+        font-size: 0.9em; 
+        color: #888; 
+        margin-top: 12px; 
+        font-style: italic; 
+        min-height: 20px;
+    }
+    input { 
+        width: 90%; 
+        max-width: 500px;
+        padding: 14px; 
+        font-size: 1.3em; 
+        text-align: center; 
+        background: #fafafa; 
+        border: 1.5px solid #d0d0d0; 
+        color: #2c2c2c; 
+        border-radius: 8px; 
+        outline: none; 
+        font-family: 'Quicksand', sans-serif;
+    }
+    input:focus { border-color: #2c2c2c; background: #fff; }
+    .feedback { margin-top: 15px; font-size: 1em; font-weight: 600; min-height: 25px;}
+    .correct { color: #2a7a4f; }
+    .incorrect { color: #b53a3a; }
+    .correct-answer { color: #666; font-size: 0.9em; margin-top: 5px;}
+    
+    .keyboard { 
+        display: grid; 
+        grid-template-columns: repeat(10, 1fr); 
+        gap: 5px; 
+        background: #fff; 
+        padding: 12px; 
+        border-radius: 12px; 
+        border: 1px solid #e0e0e0;
+    }
+    .key { 
+        padding: 12px 0; 
+        font-size: 1em; 
+        background: #fafafa; 
+        color: #2c2c2c; 
+        border: 1px solid #e0e0e0; 
+        border-radius: 6px; 
+        cursor: pointer; 
+        transition: 0.1s; 
+        font-weight: 500;
+        font-family: 'Quicksand', sans-serif;
+    }
+    .key:hover { background: #f0f0f0; border-color: #2c2c2c; }
+    .key:active { background: #2c2c2c; color: #fff; }
+    .key.special { background: #f5f5f5; color: #666; }
+    .key.submit { background: #2c2c2c; color: #fff; grid-column: span 3; border-color: #2c2c2c;}
+    .key.submit:hover { background: #444; }
+    .key.clear { background: #f5f5f5; color: #b53a3a; grid-column: span 2; }
+    .key.hint-btn { background: #f5f5f5; color: #666; grid-column: span 2; }
+    .key.back { background: #f5f5f5; color: #666; grid-column: span 3; }
+    
+    .screen-title {
+        font-family: 'Caveat', cursive;
+        font-size: 2.5em;
+        text-align: center;
+        margin: 10px 0 25px;
+        color: #2c2c2c;
+    }
+    
+    /* Режим учебника */
+    .theory-card {
+        background: #fff;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 14px;
+        padding: 30px;
+        margin-bottom: 20px;
+    }
+    
+    .theory-title {
+        font-family: 'Caveat', cursive;
+        font-size: 2em;
+        color: #2c2c2c;
+        margin-bottom: 15px;
+    }
+    
+    .theory-formula {
+        background: #f5f5f5;
+        padding: 20px;
+        border-radius: 10px;
+        text-align: center;
+        font-size: 1.5em;
+        font-weight: 600;
+        margin: 20px 0;
+        font-family: 'Courier New', monospace;
+        color: #2c2c2c;
+    }
+    
+    .theory-section {
+        margin: 20px 0;
+    }
+    
+    .theory-section h3 {
+        font-size: 1.1em;
+        color: #2c2c2c;
+        margin-bottom: 10px;
+        font-weight: 600;
+    }
+    
+    .theory-section p {
+        line-height: 1.7;
+        color: #444;
+        margin: 8px 0;
+    }
+    
+    .theory-section ul {
+        margin: 10px 0;
+        padding-left: 25px;
+    }
+    
+    .theory-section li {
+        margin: 8px 0;
+        line-height: 1.6;
+        color: #444;
+    }
+    
+    .theory-section code {
+        background: #f5f5f5;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-family: 'Courier New', monospace;
+        font-size: 0.95em;
+        color: #2c2c2c;
+    }
+    
+    .nav-buttons {
+        display: flex;
+        gap: 10px;
+        justify-content: center;
+        margin-top: 20px;
+    }
+    
+    .nav-btn {
+        padding: 12px 25px;
+        background: #fff;
+        border: 1.5px solid #e0e0e0;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s;
+        font-family: 'Quicksand', sans-serif;
+        font-size: 0.95em;
+        color: #2c2c2c;
+    }
+    
+    .nav-btn:hover {
+        border-color: #2c2c2c;
+        background: #fafafa;
+    }
+    
+    @media (max-width: 600px) {
+        h1 { font-size: 3em; }
+        .keyboard { grid-template-columns: repeat(8, 1fr); }
+        .key { padding: 10px 0; font-size: 0.9em; }
+        .modal { padding: 30px 25px; }
+        .modal h2 { font-size: 2em; }
+        .mode-selector { flex-direction: column; }
+    }
+</style>
+</head>
+<body>
+
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal">
+        <h2>как пользоваться</h2>
+        <div class="modal-content">
+            <h3>два режима работы</h3>
+            <ul>
+                <li><b>учить</b> — изучай теорию: объяснения формул, переменные, единицы измерения</li>
+                <li><b>тренироваться</b> — решай задачи: пиши формулы и проверяй знания</li>
+            </ul>
+            
+            <h3>выбор темы</h3>
+            <ul>
+                <li>выбери класс (7, 8, 9, 10 или 11)</li>
+                <li>затем выбери тему из списка</li>
+            </ul>
+            
+            <h3>ввод формул (режим тренировки)</h3>
+            <ul>
+                <li>пиши только правую часть формулы (без знака =)</li>
+                <li>знак умножения можно ставить или пропускать: <code>mg</code> и <code>m*g</code> — оба варианта верны</li>
+                <li>примеры: <code>s/t</code>, <code>mgh</code>, <code>U/R</code>, <code>mv²/2</code></li>
+            </ul>
+            
+            <h3>клавиатура</h3>
+            <ul>
+                <li>используй кастомную клавиатуру для ввода греческих букв, индексов и степеней</li>
+                <li>кнопка <code>подсказка</code> покажет описание формулы</li>
+                <li>кнопка <code>ответ</code> или <code>Enter</code> проверяет ответ</li>
+            </ul>
+        </div>
+        <button class="modal-btn" onclick="closeModal()">понятно, начать</button>
+    </div>
+</div>
+
+<div class="container">
+    <h1>Фабрика Формул</h1>
+    <div class="subtitle">тренажёр по физике для подготовки к ЕГЭ</div>
+
+    <!-- Выбор режима -->
+    <div class="screen active" id="screenMode">
+        <div class="mode-selector">
+            <div class="mode-btn" onclick="selectMode('learn')">учить</div>
+            <div class="mode-btn" onclick="selectMode('practice')">тренироваться</div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН выбора класса -->
+    <div class="screen" id="screenClass">
+        <button class="back-btn" onclick="goToMode()">← сменить режим</button>
+        <div class="screen-title">выбери класс</div>
+        <div class="classes-grid">
+            <div class="class-card" onclick="selectClass(7)">7 <span class="label">класс</span></div>
+            <div class="class-card" onclick="selectClass(8)">8 <span class="label">класс</span></div>
+            <div class="class-card" onclick="selectClass(9)">9 <span class="label">класс</span></div>
+            <div class="class-card" onclick="selectClass(10)">10 <span class="label">класс</span></div>
+            <div class="class-card" onclick="selectClass(11)">11 <span class="label">класс</span></div>
+        </div>
+    </div>
+
+    <!-- ЭКРАН выбора темы -->
+    <div class="screen" id="screenTopic">
+        <button class="back-btn" onclick="goToClasses()">← назад к классам</button>
+        <div class="screen-title" id="classTitle">класс</div>
+        <div class="topics-grid" id="topicsGrid"></div>
+    </div>
+
+    <!-- ЭКРАН теории -->
+    <div class="screen" id="screenTheory">
+        <button class="back-btn" onclick="goToTopics()">← назад к темам</button>
+        <div id="theoryContent"></div>
+        <div class="nav-buttons">
+            <button class="nav-btn" onclick="prevTheory()">← предыдущая</button>
+            <button class="nav-btn" onclick="goToTopics()">к списку тем</button>
+            <button class="nav-btn" onclick="nextTheory()">следующая →</button>
+        </div>
+    </div>
+
+    <!-- ЭКРАН тренировки -->
+    <div class="screen" id="screenGame">
+        <button class="back-btn" onclick="goToTopics()">← назад к темам</button>
+
+        <div class="stats">
+            <div class="stat-box">Очки: <span id="score">0</span></div>
+            <div class="stat-box">Серия: <span id="streak">0</span></div>
+            <div class="stat-box">Вопрос: <span id="qNum">1</span>/<span id="qTotal">0</span></div>
+        </div>
+
+        <div class="game-area">
+            <div class="category" id="categoryLabel">ТЕМА</div>
+            <div class="question" id="question">Загрузка...</div>
+            <input type="text" id="answer" placeholder="введи формулу..." autocomplete="off">
+            <div class="feedback" id="feedback"></div>
+            <div class="correct-answer" id="correctAnswer"></div>
+            <div class="hint" id="hint"></div>
+        </div>
+
+        <div class="keyboard" id="keyboard"></div>
+    </div>
+</div>
+
+<script>
+function closeModal() {
+    document.getElementById('modalOverlay').style.display = 'none';
+}
+
+let currentMode = 'learn';
+
+function selectMode(mode) {
+    currentMode = mode;
+    document.getElementById('screenMode').classList.remove('active');
+    document.getElementById('screenClass').classList.add('active');
+}
+
+function goToMode() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screenMode').classList.add('active');
+}
+
+// ========== БАЗА ФОРМУЛ С ТЕОРИЕЙ ==========
+const formulas = [
+    // 7 КЛАСС
+    { q: "Цена деления шкалы прибора", a: ["(B-A)/n"], hint: "Верхняя граница минус нижняя, делить на число делений", cat: "Измерения",
+      theory: "Цена деления шкалы — это значение одной деления измерительного прибора. Чтобы её найти, нужно из верхнего значения шкалы вычесть нижнее и разделить на число делений между ними.",
+      variables: "B — верхняя граница шкалы, A — нижняя граница шкалы, n — число делений между ними",
+      units: "Зависит от измеряемой величины (м, с, Н и т.д.)"
+    },
+    { q: "Скорость равномерного движения", a: ["s/t"], hint: "Путь деленный на время", cat: "Механическое движение",
+      theory: "Скорость равномерного прямолинейного движения — векторная физическая величина, численно равная пути, пройденному телом за единицу времени.",
+      variables: "s — путь (перемещение), t — время движения",
+      units: "м/с"
+    },
+    { q: "Путь при равномерном движении", a: ["v*t"], hint: "Скорость умножить на время", cat: "Механическое движение",
+      theory: "Путь при равномерном движении равен произведению скорости тела на время движения.",
+      variables: "v — скорость, t — время",
+      units: "м"
+    },
+    { q: "Сила тяжести", a: ["m*g"], hint: "Масса на g", cat: "Сила тяжести, вес, масса, плотность",
+      theory: "Сила тяжести — сила, с которой Земля притягивает к себе тело. Равна произведению массы тела на ускорение свободного падения g ≈ 9,8 м/с².",
+      variables: "m — масса тела, g — ускорение свободного падения (≈ 9,8 м/с²)",
+      units: "Н (ньютон)"
+    },
+    { q: "Плотность", a: ["m/V"], hint: "Масса деленная на объём", cat: "Сила тяжести, вес, масса, плотность",
+      theory: "Плотность — масса вещества в единице объёма. Равна отношению массы вещества к его объёму.",
+      variables: "m — масса вещества, V — объём",
+      units: "кг/м³"
+    },
+    { q: "Давление", a: ["F/S"], hint: "Сила деленная на площадь", cat: "Давление, сила давления",
+      theory: "Давление — величина, равная отношению силы, действующей перпендикулярно поверхности, к площади этой поверхности.",
+      variables: "F — сила давления, S — площадь поверхности",
+      units: "Па (паскаль)"
+    },
+    { q: "Давление жидкости на дно сосуда", a: ["ρ*g*h"], hint: "Плотность на g на высоту столба", cat: "Давление газов и жидкостей",
+      theory: "Давление жидкости на дно сосуда зависит только от её плотности и высоты столба жидкости. Не зависит от формы сосуда.",
+      variables: "ρ — плотность жидкости, g — ускорение свободного падения, h — высота столба жидкости",
+      units: "Па"
+    },
+    { q: "Сила Архимеда", a: ["ρ*g*V"], hint: "Плотность жидкости на g на объём погружённой части", cat: "Давление газов и жидкостей",
+      theory: "На тело, погружённое в жидкость (или газ), действует выталкивающая сила, равная весу жидкости (или газа) в объёме погружённой части тела.",
+      variables: "ρ — плотность жидкости, g — ускорение свободного падения, V — объём погружённой части тела",
+      units: "Н"
+    },
+    { q: "Механическая работа", a: ["F*s"], hint: "Сила на перемещение", cat: "Работа, энергия, мощность",
+      theory: "Механическая работа — величина, равная произведению силы на перемещение тела под действием этой силы.",
+      variables: "F — сила, s — перемещение",
+      units: "Дж (джоуль)"
+    },
+    { q: "Кинетическая энергия", a: ["m*v^2/2"], hint: "Масса на скорость в квадрате, деленная на 2", cat: "Работа, энергия, мощность",
+      theory: "Кинетическая энергия движущегося тела пропорциональна его массе и квадрату скорости.",
+      variables: "m — масса тела, v — скорость",
+      units: "Дж"
+    },
+    { q: "Потенциальная энергия тела на высоте", a: ["m*g*h"], hint: "Масса на g на высоту", cat: "Работа, энергия, мощность",
+      theory: "Потенциальная энергия тела, поднятого над Землёй, пропорциональна его массе и высоте над Землёй.",
+      variables: "m — масса тела, g — ускорение свободного падения, h — высота над Землёй",
+      units: "Дж"
+    },
+    { q: "Мощность", a: ["A/t"], hint: "Работа деленная на время", cat: "Работа, энергия, мощность",
+      theory: "Мощность — величина, показывающая скорость выполнения работы. Равна отношению работы ко времени, за которое она выполнена.",
+      variables: "A — работа, t — время",
+      units: "Вт (ватт)"
+    },
+
+    // 8 КЛАСС
+    { q: "Количество теплоты при нагревании", a: ["c*m*Δt"], hint: "Удельная теплоёмкость на массу на изменение температуры", cat: "Тепловые явления",
+      theory: "Количество теплоты, необходимое для нагревания тела, пропорционально удельной теплоёмкости вещества, массе тела и изменению температуры.",
+      variables: "c — удельная теплоёмкость вещества, m — масса тела, Δt — изменение температуры (t₂ - t₁)",
+      units: "Дж"
+    },
+    { q: "Закон Кулона", a: ["k*q1*q2/r^2"], hint: "k на произведение зарядов, деленное на расстояние в квадрате", cat: "Электрические явления",
+      theory: "Сила взаимодействия двух точечных зарядов прямо пропорциональна произведению модулей зарядов и обратно пропорциональна квадрату расстояния между ними.",
+      variables: "k — коэффициент пропорциональности (9×10⁹ Н·м²/Кл²), q₁, q₂ — модули зарядов, r — расстояние между зарядами",
+      units: "Н"
+    },
+    { q: "Закон Ома для участка цепи", a: ["U/R"], hint: "Напряжение деленное на сопротивление", cat: "Электрические явления",
+      theory: "Сила тока в однородном участке цепи прямо пропорциональна напряжению на концах участка и обратно пропорциональна его сопротивлению.",
+      variables: "U — напряжение, R — сопротивление проводника",
+      units: "А (ампер)"
+    },
+    { q: "Закон Джоуля-Ленца", a: ["I^2*R*t"], hint: "Сила тока в квадрате на сопротивление на время", cat: "Электрические явления",
+      theory: "Количество теплоты, выделяемое в проводнике с током, пропорционально квадрату силы тока, сопротивлению проводника и времени прохождения тока.",
+      variables: "I — сила тока, R — сопротивление, t — время",
+      units: "Дж"
+    },
+
+    // 9 КЛАСС
+    { q: "Второй закон Ньютона", a: ["m*a"], hint: "Масса на ускорение", cat: "Динамика. Законы Ньютона",
+      theory: "Равнодействующая всех сил, приложенных к телу, равна произведению массы тела на его ускорение.",
+      variables: "m — масса тела, a — ускорение",
+      units: "Н"
+    },
+    { q: "Закон всемирного тяготения", a: ["G*m1*m2/R^2"], hint: "G на произведение масс, деленное на расстояние в квадрате", cat: "Силы в природе",
+      theory: "Тела притягивают друг друга с силой, модуль которой пропорционален произведению их масс и обратно пропорционален квадрату расстояния между их центрами масс.",
+      variables: "G — гравитационная постоянная (6,67×10⁻¹¹ Н·м²/кг²), m₁, m₂ — массы тел, R — расстояние между центрами масс",
+      units: "Н"
+    },
+    { q: "Импульс тела", a: ["m*v"], hint: "Масса на скорость", cat: "Законы сохранения",
+      theory: "Импульс тела — векторная величина, равная произведению массы тела на его скорость.",
+      variables: "m — масса тела, v — скорость",
+      units: "кг·м/с"
+    },
+    { q: "Закон сохранения импульса", a: ["m1*v1+m2*v2=m1*u1+m2*u2"], hint: "Сумма импульсов до = сумме после", cat: "Законы сохранения",
+      theory: "Геометрическая сумма импульсов тел, составляющих замкнутую систему, остаётся постоянной при любых взаимодействиях тел системы между собой.",
+      variables: "m₁, m₂ — массы тел, v₁, v₂ — скорости до взаимодействия, u₁, u₂ — скорости после взаимодействия",
+      units: "кг·м/с"
+    },
+
+    // 10 КЛАСС
+    { q: "Уравнение Менделеева-Клапейрона", a: ["(m/M)*R*T"], hint: "ν на R на T", cat: "Газовые законы",
+      theory: "Уравнение состояния идеального газа связывает давление, объём и температуру газа произвольной массы.",
+      variables: "m — масса газа, M — молярная масса, R — универсальная газовая постоянная (8,31 Дж/(моль·К)), T — абсолютная температура",
+      units: "Па·м³"
+    },
+    { q: "Основное уравнение МКТ", a: ["n*m0*v^2/3"], hint: "1/3 на n на m0 на v² в среднем", cat: "Основы МКТ",
+      theory: "Давление газа пропорционально концентрации молекул, массе одной молекулы и среднему квадрату скорости молекул.",
+      variables: "n — концентрация молекул, m₀ — масса одной молекулы, v² — средний квадрат скорости молекул",
+      units: "Па"
+    },
+    { q: "Первый закон термодинамики", a: ["Q=ΔU+A"], hint: "Теплота = изменение внутренней энергии + работа газа", cat: "Основы термодинамики",
+      theory: "Количество теплоты, переданное системе, идёт на изменение её внутренней энергии и на совершение системой работы над внешними телами.",
+      variables: "Q — количество теплоты, ΔU — изменение внутренней энергии, A — работа газа",
+      units: "Дж"
+    },
+    { q: "Закон Кулона (в вакууме)", a: ["k*q1*q2/r^2"], hint: "k на произведение зарядов, деленное на r²", cat: "Электростатика",
+      theory: "Сила взаимодействия двух точечных неподвижных заряженных тел в вакууме прямо пропорциональна произведению модулей зарядов и обратно пропорциональна квадрату расстояния между ними.",
+      variables: "k — коэффициент пропорциональности (9×10⁹ Н·м²/Кл²), q₁, q₂ — модули зарядов, r — расстояние между зарядами",
+      units: "Н"
+    },
+
+    // 11 КЛАСС
+    { q: "Закон электромагнитной индукции", a: ["-ΔΦ/Δt"], hint: "Минус изменение потока деленное на время", cat: "Электромагнитная индукция",
+      theory: "ЭДС индукции в замкнутом контуре равна по модулю скорости изменения магнитного потока через поверхность, ограниченную контуром, и имеет знак, противоположный скорости изменения потока.",
+      variables: "ΔΦ — изменение магнитного потока, Δt — время, за которое произошло изменение",
+      units: "В (вольт)"
+    },
+    { q: "Период свободных колебаний (формула Томсона)", a: ["2π*√(LC)"], hint: "2π на корень из LC", cat: "Электромагнитные колебания",
+      theory: "Период свободных колебаний в колебательном контуре пропорционален квадратному корню из произведения электроемкости конденсатора и индуктивности катушки.",
+      variables: "L — индуктивность катушки, C — электроемкость конденсатора, π ≈ 3,14",
+      units: "с"
+    },
+    { q: "Энергия кванта (фотоны)", a: ["h*ν"], hint: "Постоянная Планка на частоту", cat: "Квантовая физика",
+      theory: "Энергия кванта (фотона) прямо пропорциональна частоте излучения.",
+      variables: "h — постоянная Планка (6,63×10⁻³⁴ Дж·с), ν — частота излучения",
+      units: "Дж"
+    },
+    { q: "Уравнение Эйнштейна для фотоэффекта", a: ["h*ν=A+mv^2/2"], hint: "Энергия фотона = работа выхода + кинетическая энергия", cat: "Квантовая физика",
+      theory: "Энергия порции света (кванта) hν идёт на совершение работы выхода электрона из металла и на сообщение ему кинетической энергии.",
+      variables: "h — постоянная Планка, ν — частота света, A — работа выхода электрона, m — масса электрона, v — скорость электрона",
+      units: "Дж"
+    },
+    { q: "Энергия связи ядра", a: ["Δm*c^2"], hint: "Дефект массы на c²", cat: "Физика атомного ядра",
+      theory: "Энергия связи атомного ядра — энергия, необходимая для полного расщепления ядра на отдельные нуклоны. Равна произведению дефекта массы на квадрат скорости света.",
+      variables: "Δm — дефект массы (разность масс покоя нуклонов и массы ядра), c — скорость света (3×10⁸ м/с)",
+      units: "Дж (или МэВ в ядерной физике)"
+    }
+];
+
+// Добавим классы к формулам
+const classRanges = [
+    { cls: 7, start: 0, end: 12 },
+    { cls: 8, start: 12, end: 16 },
+    { cls: 9, start: 16, end: 20 },
+    { cls: 10, start: 20, end: 24 },
+    { cls: 11, start: 24, end: formulas.length }
+];
+
+classRanges.forEach(r => {
+    for (let i = r.start; i < r.end; i++) {
+        formulas[i].class = r.cls;
+    }
+});
+
+let currentQ = 0;
+let score = 0;
+let streak = 0;
+let activeFormulas = [];
+let currentClass = null;
+
+function selectClass(cls) {
+    currentClass = cls;
+    document.getElementById('screenClass').classList.remove('active');
+    document.getElementById('screenTopic').classList.add('active');
+    document.getElementById('classTitle').innerText = cls + ' класс';
+    
+    const classFormulas = formulas.filter(f => f.class === cls);
+    const topics = {};
+    classFormulas.forEach(f => {
+        if (!topics[f.cat]) topics[f.cat] = 0;
+        topics[f.cat]++;
+    });
+    
+    const grid = document.getElementById('topicsGrid');
+    grid.innerHTML = '';
+    Object.keys(topics).forEach(topic => {
+        const btn = document.createElement('button');
+        btn.className = 'topic-btn';
+        btn.innerHTML = topic + '<span class="count">' + topics[topic] + ' формул</span>';
+        btn.onclick = () => startTopic(cls, topic);
+        grid.appendChild(btn);
+    });
+}
+
+function goToClasses() {
+    document.getElementById('screenTopic').classList.remove('active');
+    document.getElementById('screenClass').classList.add('active');
+}
+
+function goToTopics() {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById('screenTopic').classList.add('active');
+}
+
+function startTopic(cls, topic) {
+    activeFormulas = formulas.filter(f => f.class === cls && f.cat === topic);
+    
+    if (currentMode === 'learn') {
+        currentQ = 0;
+        document.getElementById('screenTopic').classList.remove('active');
+        document.getElementById('screenTheory').classList.add('active');
+        showTheory();
+    } else {
+        shuffleArray(activeFormulas);
+        currentQ = 0;
+        score = 0;
+        streak = 0;
+        document.getElementById('screenTopic').classList.remove('active');
+        document.getElementById('screenGame').classList.add('active');
+        document.getElementById('qTotal').innerText = activeFormulas.length;
+        loadQuestion();
+    }
+}
+
+function showTheory() {
+    if (activeFormulas.length === 0) return;
+    if (currentQ >= activeFormulas.length) currentQ = 0;
+    
+    const f = activeFormulas[currentQ];
+    const content = document.getElementById('theoryContent');
+    
+    content.innerHTML = `
+        <div class="theory-card">
+            <div class="category">${f.cat.toUpperCase()}</div>
+            <div class="theory-title">${f.q}</div>
+            <div class="theory-formula">${f.a[0]}</div>
+            
+            <div class="theory-section">
+                <h3>📖 объяснение</h3>
+                <p>${f.theory}</p>
+            </div>
+            
+            <div class="theory-section">
+                <h3>🔤 переменные</h3>
+                <p>${f.variables}</p>
+            </div>
+            
+            <div class="theory-section">
+                <h3>📏 единицы измерения</h3>
+                <p>${f.units}</p>
+            </div>
+            
+            <div class="theory-section">
+                <h3>💡 подсказка</h3>
+                <p style="font-style: italic; color: #888;">${f.hint}</p>
+            </div>
+        </div>
+        <div style="text-align: center; color: #888; font-size: 0.9em;">
+            формула ${currentQ + 1} из ${activeFormulas.length}
+        </div>
+    `;
+}
+
+function nextTheory() {
+    currentQ++;
+    if (currentQ >= activeFormulas.length) currentQ = 0;
+    showTheory();
+}
+
+function prevTheory() {
+    currentQ--;
+    if (currentQ < 0) currentQ = activeFormulas.length - 1;
+    showTheory();
+}
+
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+
+// ========== КЛАВИАТУРА ==========
+const keys = [
+    'v', 'a', 's', 't', 'm', 'F', 'p', 'V', 'T', 'I',
+    'U', 'R', 'E', 'W', 'q', 'B', 'k', 'g', 'r', 'l',
+    '=', '+', '-', '*', '/', '(', ')', '^', '²', '³',
+    'Δ', 'α', 'β', 'γ', 'θ', 'μ', 'ρ', 'π', 'ε', 'φ',
+    '₀', '₁', '₂', 'c', 'n', 'λ', 'ω', '·', '√', '.',
+    '⌫', 'Очистить', 'Подсказка', 'Ответ'
+];
+
+const keyboard = document.getElementById('keyboard');
+keys.forEach(k => {
+    let btn = document.createElement('button');
+    btn.innerText = k;
+    if (k === '⌫') btn.className = 'key back';
+    else if (k === 'Очистить') btn.className = 'key clear';
+    else if (k === 'Подсказка') btn.className = 'key hint-btn';
+    else if (k === 'Ответ') btn.className = 'key submit';
+    else btn.className = 'key';
+    
+    btn.onclick = () => handleKey(k);
+    keyboard.appendChild(btn);
+});
+
+function handleKey(k) {
+    const input = document.getElementById('answer');
+    if (k === '⌫') input.value = input.value.slice(0, -1);
+    else if (k === 'Очистить') input.value = '';
+    else if (k === 'Подсказка') showHint();
+    else if (k === 'Ответ') checkAnswer();
+    else input.value += k;
+    input.focus();
+}
+
+function loadQuestion() {
+    if (activeFormulas.length === 0) {
+        document.getElementById('question').innerText = "В этой теме пока нет формул";
+        return;
+    }
+    if (currentQ >= activeFormulas.length) {
+        currentQ = 0;
+        shuffleArray(activeFormulas);
+    }
+    const q = activeFormulas[currentQ];
+    document.getElementById('question').innerText = q.q;
+    document.getElementById('categoryLabel').innerText = q.cat.toUpperCase();
+    document.getElementById('answer').value = '';
+    document.getElementById('feedback').innerText = '';
+    document.getElementById('correctAnswer').innerText = '';
+    document.getElementById('hint').innerText = '';
+    document.getElementById('qNum').innerText = currentQ + 1;
+}
+
+function showHint() {
+    document.getElementById('hint').innerText = activeFormulas[currentQ].hint;
+}
+
+function normalize(str) {
+    return str.replace(/\s+/g, '').toLowerCase()
+              .replace(/\*/g, '').replace(/·/g, '')
+              .replace(/:/g, '/').replace(/−/g, '-')
+              .replace(/=/g, '');
+}
+
+function checkAnswer() {
+    const userAns = normalize(document.getElementById('answer').value);
+    if (!userAns) return;
+    
+    const correctAnswers = activeFormulas[currentQ].a.map(a => normalize(a));
+    const fb = document.getElementById('feedback');
+    const ca = document.getElementById('correctAnswer');
+
+    if (correctAnswers.includes(userAns)) {
+        fb.innerText = "верно";
+        fb.className = "feedback correct";
+        ca.innerText = "";
+        score += 10 + streak * 2;
+        streak++;
+        currentQ++;
+        setTimeout(loadQuestion, 700);
+    } else {
+        fb.innerText = "неверно";
+        fb.className = "feedback incorrect";
+        ca.innerText = "правильно: " + activeFormulas[currentQ].a[0];
+        streak = 0;
+        setTimeout(() => { currentQ++; loadQuestion(); }, 2200);
+    }
+    document.getElementById('score').innerText = score;
+    document.getElementById('streak').innerText = streak;
+}
+
+document.getElementById('answer').addEventListener('keypress', function(e) {
+    if (e.key === 'Enter') checkAnswer();
+});
+</script>
+</body>
+</html>
